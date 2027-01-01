@@ -1,0 +1,173 @@
+.studio-launch {
+  position: absolute;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  top: calc(70px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 6px;
+  pointer-events: none;
+}
+.studio-launch button,
+.studio-launch span,
+.studio {
+  pointer-events: auto;
+}
+.studio-launch button {
+  color: var(--teal);
+}
+.studio-launch button[data-world-mode='live'],
+.studio button[aria-pressed='true'] {
+  background: #185f54;
+  color: white;
+  border-color: #14483f;
+}
+.studio-launch span {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.75rem;
+  border-radius: 12px;
+  max-width: 240px;
+  color: var(--ink);
+}
+.studio {
+  border: 1px solid var(--teal);
+  background: var(--paper);
+  color: var(--ink);
+  width: min(710px, 95vw);
+  max-width: 95vw;
+  max-height: 90dvh;
+  padding: clamp(10px, 2.5vw, 24px);
+  border-radius: 22px;
+  box-shadow: 0 18px 60px #152d3066;
+  overscroll-behavior: contain;
+}
+.studio::backdrop {
+  background: #132e3675;
+}
+.studio-top,
+.studio-expand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.studio h2 {
+  margin: 0;
+  font-size: 1.23rem;
+}
+.studio p {
+  margin: 12px 0 0;
+  line-height: 1.6;
+  font-size: 0.92rem;
+  color: #425e55;
+}
+.studio button,
+.studio select {
+  font: inherit;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid #aabeb6;
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.studio button:hover {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.studio-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 14px 0;
+}
+.studio-modes button {
+  padding: 12px 2px;
+  word-break: keep-all;
+}
+.studio-modes small {
+  display: block;
+  font-weight: 400;
+  margin-top: 4px;
+}
+.studio-expand {
+  width: 100%;
+}
+.studio-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+.studio-stage {
+  position: relative;
+  height: clamp(220px, 37dvh, 390px);
+  background: radial-gradient(#fffdf5, #e6e8d6);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.studio-orbit,
+.studio-stage img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.studio-stage img {
+  pointer-events: none;
+}
+.studio-orbit[data-loaded='true'] + img {
+  display: none;
+}
+.studio-tools {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.studio select {
+  width: 100%;
+  margin-top: 5px;
+}
+@media (max-width: 580px) {
+  .studio-view {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .studio-stage {
+    height: clamp(185px, 32dvh, 270px);
+  }
+  .studio-modes button {
+    font-size: 0.9rem;
+  }
+  .studio-tools button {
+    padding: 4px 8px;
+  }
+  .studio-launch button {
+    padding: 0 10px;
+    gap: 3px;
+  }
+}
+
+/* 잔치 카드 뒤쪽의 비활성 편집기는 자리를 유지하되 악사와 겹치지 않게 한다. */
+body:has(.world-3d):has([data-festival-shell]) :is([data-hud], [data-stage="true"])[inert] {
+  visibility: hidden;
+}
+body:has(.world-3d) .festival-card {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-height: 480px) {
+  body:has(.world-3d) .festival-shell {
+    justify-content: flex-end;
+    padding: 6px;
+  }
+  body:has(.world-3d) .festival-card {
+    max-width: min(52vw, 400px);
+    padding: 10px;
+    gap: 6px;
+  }
+}

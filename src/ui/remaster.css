@@ -37,7 +37,17 @@
   color: #fff7df;
 }
 .btn:hover:not(:disabled) { filter: brightness(1.035); }
-.btn:disabled { opacity: .65; filter: grayscale(.5); }
+.btn:disabled,
+.hud-menu .sound-control .btn:disabled {
+  opacity: 1;
+  filter: none;
+  border-image: none;
+  border-color: #857a60;
+  border-style: dashed;
+  background: #f4ecd9;
+  color: #455751;
+  box-shadow: none;
+}
 
 /* Live world HUD: one light instrument panel, with the original blank
    nameplate and toolbar framing their dynamic labels. */
@@ -314,4 +324,22 @@
   .intro-landscape { margin-top: -18px; }
   .intro-steps { gap: 6px; }
   .intro-steps li { padding-top: 6px; padding-bottom: 6px; }
+}
+
+/* 명판과 고리의 장식은 바깥에만 노출해 글자 바로 아래의 대비를 일정하게 유지한다. */
+.hud-region-name { background-color: #f7f1db; color: #243c3a; border-radius: 3px; }
+.hud-interact > span { background-color: #19564f; color: #fff7df; border-radius: 3px; }
+/* The camera reserves 64 CSS pixels for the toolbar while editing. */
+.hud[data-teaching] .hud-menu {
+  top: calc(4px + var(--safe-top));
+  padding-block: 0;
+  border-block-width: 4px;
+  pointer-events: none;
+}
+.hud[data-teaching] .hud-menu > * { pointer-events: auto; }
+.hud[data-teaching] .hud-corner { top: calc(4px + var(--safe-top)); }
+@media (max-width: 600px) and (min-height: 861px) {
+  .inst-timeline .inst-main { max-height: 54dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .inst-timeline .inst-bar .inst-key { display: none; }
+  .inst-timeline .inst-bar .inst-btn { min-width: 48px; padding-inline: 8px; }
 }

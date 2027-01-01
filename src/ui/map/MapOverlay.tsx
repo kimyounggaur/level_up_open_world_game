@@ -346,7 +346,7 @@ export function MapOverlay({ map, catalog, panels, position, onWalk, onTeleport,
 
         <aside class="map-side" aria-label="고른 장소">
           <section class="map-card" data-selected-station={selected.stationId} aria-labelledby="map-card-title">
-            <img class="map-region-landscape" src={`/assets/remaster/frottage/backgrounds/webp/bg-${selectedRegion.regionId}.webp`} alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" />
+            <img class="map-region-landscape" src={`/assets/remaster/frottage/backgrounds/webp/bg-${selectedRegion.regionId}.webp` + __ART_REVISION__} alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" />
             <p class="map-card-region">
               <span class="map-card-dot" style={{ background: selectedRegion.accentColor }} aria-hidden="true" />
               {selectedRegion.name} · {STATION_KIND_NAME_KO[selected.archetype]}

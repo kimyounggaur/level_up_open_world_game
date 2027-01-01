@@ -422,6 +422,34 @@
         "public/assets/remaster/characters/**"
       ],
       "ids": []
+    },
+    {
+      "assetId": "lib.three",
+      "kind": "라이브러리",
+      "origin": "외부",
+      "rights": "licensed",
+      "license": "MIT",
+      "version": "0.181.2",
+      "basis": "package-lock.json의 운영 의존성이다(빌드에 들어간다). 라이선스 원문은 설치된 패키지의 라이선스 파일이고 public/THIRD-PARTY-NOTICES.txt에 그대로 옮긴다.",
+      "checkedOn": "2027-01-01",
+      "files": [],
+      "ids": [
+        "three"
+      ]
+    },
+    {
+      "assetId": "img.remaster.models",
+      "kind": "그림",
+      "origin": "자체 제작",
+      "rights": "own",
+      "license": "자체 제작(외부 라이선스 없음)",
+      "basis": "사용자 제공 프로타주 원화와 인물 시트를 바탕으로 tools/remaster3d의 모델 제작·렌더링 도구에서 생성한 GLB와 WebP. 원화의 해시 및 경로는 originals.json에서 관리한다.",
+      "checkedOn": "2027-01-01",
+      "files": [
+        "public/assets/remaster/models/*.glb.gz",
+        "public/assets/remaster/models/*.webp"
+      ],
+      "ids": []
     }
   ]
 }

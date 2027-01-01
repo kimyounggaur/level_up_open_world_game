@@ -3,10 +3,11 @@
 // 끌지 않아도 모두 할 수 있다(W-4): 키보드(timelineKeys의 표), 돌을 눌러 놓기, 이 화면의 단추.
 // 맞고 틀림은 색만으로 말하지 않는다: 기호(그림)와 문장을 함께 두고, 같은 문장을 패널과 같이 쓴다.
 // 남은 물은 판정이 아니라 지금 초안의 사실이라서 확인하기 전에도 늘 문장으로 보인다. 마디가 덜 채워졌다는 판정이 있으면 그 줄이 강조된다.
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { pitchName } from '../../domain/pitch';
 import { eventCovering, tupletKindName } from '../../domain/timeline';
 import { followsBeat } from '../../domain/timelineStones';
+import { isWheel } from '../../domain/waterwheel';
 import type { WorldBridge } from '../../platform/bridge';
 import { isActivatableElement, isTypingElement } from '../challenge/benchKeys';
 import type { ChallengeController } from '../challenge/controller';
@@ -19,7 +20,7 @@ import { useBench, useController, useStore } from '../common/hooks';
 import { Icon } from '../common/Icon';
 import { restName, tupletKeyOf, usesPitch, usesValue } from '../timeline/tool';
 import type { InstallationController } from './controller';
-import { BarButton, SignButton, SignList, useBottomInset, useSignMenu } from './hudParts';
+import { WorkbenchHeader, BarButton, SignButton, SignList, useBottomInset, useSignMenu } from './hudParts';
 import type { HudIconName } from './hudParts';
 
 export interface TimelineHudProps {
@@ -168,41 +169,44 @@ export function TimelineHud({ bridge, controller, bench, installation, onNavigat
       </div>
 
       <div class="inst-main" ref={mainRef}>
-        <div class={`feedback inst-feedback ${feedback ? (feedback.passed ? 'is-ok' : feedback.technical ? 'is-tech' : 'is-error') : 'is-idle'}`} data-feedback={feedback ? (feedback.passed ? 'passed' : feedback.technical ? 'technical' : 'needsRevision') : 'none'}>
-          {playing ? (
-            <p class="feedback-line" data-listening={playing}>
-              <Icon name="play" /> {playing === 'mine' ? '내 배치를 듣는 중이에요.' : '목표를 듣는 중이에요.'}
-            </p>
-          ) : null}
-          {feedback?.passed ? (
-            <p class="feedback-line">
-              <Icon name="check" /> <strong>통과했어요.</strong> {passedTextOf(vocab)}
-            </p>
-          ) : null}
-          {messages.slice(0, MAX_MESSAGES).map((m) => (
-            <p key={m} class="feedback-line">
-              <Icon name="alert" /> <strong>{m}</strong>
-            </p>
-          ))}
-          {messages.length > MAX_MESSAGES ? <p class="feedback-more">그 밖에 {messages.length - MAX_MESSAGES}가지가 더 있어요. {vocab.piece} 위의 ! 표시를 보세요.</p> : null}
-          {feedback?.technical ? (
-            <p class="feedback-line">
-              <Icon name="alert" /> {feedback.messages[0]}
-            </p>
-          ) : null}
-          {notice ? (
-            <p class="feedback-line" data-notice>
-              <Icon name="help" /> {notice}
-            </p>
-          ) : null}
-          {!feedback && !notice && !playing ? <p class="feedback-idle muted">{free ? FREE_IDLE_TEXT : stoneIdleLead(bench.filled(), spec.measureTicks, vocab)}</p> : null}
-        </div>
+        <WorkbenchHeader>
+          <div class={`feedback inst-feedback ${feedback ? (feedback.passed ? 'is-ok' : feedback.technical ? 'is-tech' : 'is-error') : 'is-idle'}`} data-feedback={feedback ? (feedback.passed ? 'passed' : feedback.technical ? 'technical' : 'needsRevision') : 'none'}>
+            {playing ? (
+              <p class="feedback-line" data-listening={playing}>
+                <Icon name="play" /> {playing === 'mine' ? '내 배치를 듣는 중이에요.' : '목표를 듣는 중이에요.'}
+              </p>
+            ) : null}
+            {feedback?.passed ? (
+              <p class="feedback-line">
+                <Icon name="check" /> <strong>통과했어요.</strong> {passedTextOf(vocab)}
+              </p>
+            ) : null}
+            {messages.slice(0, MAX_MESSAGES).map((m) => (
+              <p key={m} class="feedback-line">
+                <Icon name="alert" /> <strong>{m}</strong>
+              </p>
+            ))}
+            {messages.length > MAX_MESSAGES ? <p class="feedback-more">그 밖에 {messages.length - MAX_MESSAGES}가지가 더 있어요. {vocab.piece} 위의 ! 표시를 보세요.</p> : null}
+            {feedback?.technical ? (
+              <p class="feedback-line">
+                <Icon name="alert" /> {feedback.messages[0]}
+              </p>
+            ) : null}
+            {notice ? (
+              <p class="feedback-line" data-notice>
+                <Icon name="help" /> {notice}
+              </p>
+            ) : null}
+            {!feedback && !notice && !playing ? <p class="feedback-idle muted">{free ? FREE_IDLE_TEXT : stoneIdleLead(bench.filled(), spec.measureTicks, vocab)}</p> : null}
+          </div>
+        </WorkbenchHeader>
 
         <p class={`inst-water${emphasis ? ' is-emphasis' : ''}`} data-water={water.length} data-emphasis={emphasis ? 'true' : undefined}>
           <Icon name={emphasis ? 'alert' : 'footsteps'} /> {emphasis ? <strong>{waterText}</strong> : waterText}
         </p>
 
         <div class="inst-row inst-top">
+          {isWheel(inst) ? <WheelToggle bridge={bridge} /> : null}
           <SignButton menu={menu} current={selectedEntry?.label ?? '자유로 놀기'} />
           <p class="inst-hand" data-hand={bench.handName()}>
             손에 든 것 <strong>{bench.handName()}</strong> <span class="inst-cursor">{cursorLabel !== null ? `· ${cellWord(cursorLabel)}` : '· 칸을 고르세요'}</span>
@@ -283,5 +287,33 @@ export function TimelineHud({ bridge, controller, bench, installation, onNavigat
         {touchOnly ? null : <p class="inst-hint muted" aria-hidden="true">← → 칸 · PgUp PgDn 박 · ↑ ↓ 음 · Shift+↑↓ 길이 · R 종류 · Enter 놓기 · P 듣기 · C 확인 · H 도움 · Esc 나가기</p>}
       </div>
     </section>
+  );
+}
+
+// 최소 확대율 0.6에서 바퀴와 펼친 띠(668px)를 한 번에 볼 수 없는 세로 화면이다.
+function WheelToggle({ bridge }: { bridge: WorldBridge }) {
+  const focus = useStore(bridge.wheelFocus);
+  const [available, setAvailable] = useState(false);
+  useLayoutEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const narrow = window.matchMedia('(orientation: portrait) and (max-width: 400px)');
+    // 긴 세로 화면은 기존 카메라가 두 선택 칸을 함께 담을 수 있다. 필요할 때만 한 쪽에 고정한다.
+    const sync = () => {
+      setAvailable(narrow.matches);
+      bridge.wheelFocus.set(narrow.matches && window.innerHeight <= 860 ? 'wheel' : 'both');
+    };
+    sync();
+    narrow.addEventListener('change', sync);
+    return () => {
+      narrow.removeEventListener('change', sync);
+      bridge.wheelFocus.set('both');
+    };
+  }, [bridge]);
+  if (!available) return null;
+  return (
+    <button type="button" class="inst-wheel-toggle" data-wheel-toggle
+      onClick={() => bridge.wheelFocus.set(focus === 'lane' ? 'wheel' : 'lane')}>
+      {focus === 'lane' ? '바퀴 보기' : '띠 보기'}
+    </button>
   );
 }

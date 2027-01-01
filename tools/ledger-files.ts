@@ -11,7 +11,7 @@ import type { AssetLedger, EmbeddedFont, LedgerEntry, LedgerFacts } from '../src
 export const LEDGER_FILE = 'content/sources/asset-ledger.json';
 export const NOTICES_FILE = 'public/THIRD-PARTY-NOTICES.txt';
 
-const MEDIA_EXT = /\.(png|jpe?g|gif|webp|avif|svg|ico|mp3|ogg|oga|wav|m4a|aac|flac|mp4|webm|woff2?|ttf|otf)$/i;
+const MEDIA_EXT = /\.(glb|glb\.gz|png|jpe?g|gif|webp|avif|svg|ico|mp3|ogg|oga|wav|m4a|aac|flac|mp4|webm|woff2?|ttf|otf)$/i;
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'dist-release', '.git']);
 /** 글꼴 목록에서 이름이 아니라 '계열'을 가리키는 낱말 */
 const GENERIC_FAMILIES = new Set(['serif', 'sans-serif', 'monospace', 'cursive', 'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', 'ui-rounded', 'math', 'emoji', 'fangsong', 'inherit', 'initial', 'unset']);
@@ -116,7 +116,7 @@ export function fontNamesOf(root: string, files: string[]): { named: string[]; s
  * Legacy world/ references retain their existing rules. External URLs and
  * missing literal remaster filenames remain errors. */
 export function strayAssetRefsOf(root: string, files: string[], publicFiles: string[], ledger?: AssetLedger): string[] {
-  const re = /['"`(]([^'"`()\s]*\.(?:png|jpe?g|gif|webp|avif|svg|ico|mp3|ogg|oga|wav|m4a|aac|flac|mp4|webm|woff2?|ttf|otf))['"`)?#]/g;
+  const re = /['"`(]([^'"`()\s]*\.(?:glb|glb\.gz|png|jpe?g|gif|webp|avif|svg|ico|mp3|ogg|oga|wav|m4a|aac|flac|mp4|webm|woff2?|ttf|otf))['"`)?#]/g;
   const inWorld = new Set(publicFiles.filter((f) => f.startsWith('public/world/')).map((f) => f.slice('public/'.length)));
   const remasterFiles = publicFiles.filter((f) => f.startsWith('public/assets/remaster/') && ledger?.entries.some((e) => e.rights === 'own' && entryCovers(e, f))).map((f) => f.slice('public/'.length));
   const remasterRefExists = (ref: string): boolean => {

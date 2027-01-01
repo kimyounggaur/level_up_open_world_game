@@ -6,10 +6,11 @@ import type { PlayInstrumentDef } from '../domain/play';
 import type { ResidentDef } from '../domain/residents';
 import { PLAYER_START, standOf } from '../domain/world';
 import type { Facing, WorldMap } from '../domain/world';
-import { WorldBridge } from '../platform/bridge';
+import { Store, WorldBridge } from '../platform/bridge';
 import type { WorldCommand } from '../platform/bridge';
 import type { StartWorldOptions, WorldHandle } from '../world/start';
 
+export type VisualMode = 'classic' | 'baked' | 'live';
 export type StartWorld = (opts: StartWorldOptions) => WorldHandle;
 
 export interface WorldHostOptions {
@@ -52,6 +53,10 @@ export class WorldHost {
   private readonly residents: readonly ResidentDef[];
   private handle: WorldHandle | null = null;
   private mounting = false;
+  private startOptions?: StartWorldOptions;
+  private rendererOff?: () => void;
+  private attempt?: AbortController;
+  readonly graphics = new Store<{ mode: VisualMode; message: string; loading: boolean }>({ mode: 'classic', message: '', loading: false });
   private disposed = false;
   private start: { x: number; y: number; facing: Facing };
   private pending: WorldCommand[] = [];
@@ -88,7 +93,7 @@ export class WorldHost {
     try {
       const startWorld = await this.load();
       if (this.disposed) return;
-      this.handle = startWorld({
+      this.startOptions = {
         parent,
         map: this.map,
         bridge: this.bridge,
@@ -98,7 +103,8 @@ export class WorldHost {
         play: this.play,
         residents: this.residents,
         ...(this.reduceMotion ? { reduceMotion: this.reduceMotion } : {}),
-      });
+      };
+      this.handle = startWorld(this.startOptions);
       this.flushWhenLive();
     } catch (err) {
       if (__RELEASE_CHANNEL__ === 'preview') console.error('World failed to load', err);
@@ -156,7 +162,59 @@ export class WorldHost {
     flush();
   }
 
+  /** Switch only the presenter. A timeout, a lost GPU or an interrupted request returns to the original scene. */
+  async present(mode: VisualMode): Promise<void> {
+    const handle = this.handle,
+      opts = this.startOptions;
+    if (!handle || !opts || this.disposed || this.bridge.installationMode.get()) return;
+    this.attempt?.abort();
+    this.rendererOff?.();
+    this.rendererOff = undefined;
+    const ac = (this.attempt = new AbortController());
+    if (mode === 'classic') {
+      this.graphics.set({ mode, message: '', loading: false });
+      return;
+    }
+    this.graphics.set({ mode: 'classic', message: '그림을 준비하고 있어요', loading: true });
+    const failed = (error: unknown) => {
+      if (ac.signal.aborted) return;
+      ac.abort();
+      this.rendererOff?.();
+      this.rendererOff = undefined;
+      const why = error instanceof Error && error.name === 'TimeoutError' ? '준비 시간이 길어져' : '입체 그림을 표시할 수 없어';
+      this.graphics.set({ mode: 'classic', message: why + ' 기본 화면을 유지합니다.', loading: false });
+      if (__RELEASE_CHANNEL__ === 'preview') console.warn('Visual fallback', error);
+    };
+    const timer = setTimeout(() => failed(new DOMException('visual timeout', 'TimeoutError')), 3000);
+    ac.signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
+    const ready = () => {
+      clearTimeout(timer);
+      if (!ac.signal.aborted) this.graphics.set({ mode, message: '', loading: false });
+    };
+    try {
+      if (mode === 'live') {
+        const { liveScene } = await import('./remaster3d/scene');
+        if (!ac.signal.aborted) this.rendererOff = liveScene(opts, handle, ready, failed);
+      } else {
+        const { bakedScene } = await import('./remaster3d/baked');
+        ac.signal.throwIfAborted();
+        const stop = await bakedScene(handle, ac.signal);
+        if (ac.signal.aborted) {
+          stop();
+          return;
+        }
+        this.rendererOff = stop;
+        ready();
+      }
+    } catch (error) {
+      failed(error);
+    }
+  }
+
   dispose(): void {
+    this.attempt?.abort();
+    this.rendererOff?.();
+    this.rendererOff = undefined;
     this.disposed = true;
     this.offLive?.();
     this.offLive = null;

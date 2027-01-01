@@ -14,7 +14,7 @@ import { FREE_IDLE_TEXT, slotIdleLead, slotPassedText } from '../challenge/slotT
 import { useBench, useController, useStore } from '../common/hooks';
 import { Icon } from '../common/Icon';
 import type { InstallationController } from './controller';
-import { BarButton, SignButton, SignList, useBottomInset, useSignMenu } from './hudParts';
+import { WorkbenchHeader, BarButton, SignButton, SignList, useBottomInset, useSignMenu } from './hudParts';
 import type { HudIconName } from './hudParts';
 
 export interface InstallationHudProps {
@@ -154,35 +154,37 @@ export function InstallationHud({ bridge, controller, bench, installation, onNav
       </div>
 
       <div class="inst-main" ref={mainRef}>
-        <div class={`feedback inst-feedback ${feedback ? (feedback.passed ? 'is-ok' : feedback.technical ? 'is-tech' : 'is-error') : 'is-idle'}`} data-feedback={feedback ? (feedback.passed ? 'passed' : feedback.technical ? 'technical' : 'needsRevision') : 'none'}>
-          {playing ? (
-            <p class="feedback-line" data-listening={playing}>
-              <Icon name="play" /> {playing === 'mine' ? '내 배치를 듣는 중이에요.' : '목표를 듣는 중이에요.'}
-            </p>
-          ) : null}
-          {feedback?.passed ? (
-            <p class="feedback-line">
-              <Icon name="check" /> <strong>통과했어요.</strong> {slotPassedText(keyName, map.count, scaleName)}
-            </p>
-          ) : null}
-          {messages.slice(0, MAX_MESSAGES).map((m) => (
-            <p key={m} class="feedback-line">
-              <Icon name="alert" /> <strong>{m}</strong>
-            </p>
-          ))}
-          {messages.length > MAX_MESSAGES ? <p class="feedback-more">그 밖에 {messages.length - MAX_MESSAGES}가지가 더 있어요. 돌 위의 ! 표시를 보세요.</p> : null}
-          {feedback?.technical ? (
-            <p class="feedback-line">
-              <Icon name="alert" /> {feedback.messages[0]}
-            </p>
-          ) : null}
-          {notice ? (
-            <p class="feedback-line" data-notice>
-              <Icon name="help" /> {notice}
-            </p>
-          ) : null}
-          {!feedback && !notice && !playing ? <p class="feedback-idle muted">{free ? FREE_IDLE_TEXT : slotIdleLead(placedCount, map.count)}</p> : null}
-        </div>
+        <WorkbenchHeader>
+          <div class={`feedback inst-feedback ${feedback ? (feedback.passed ? 'is-ok' : feedback.technical ? 'is-tech' : 'is-error') : 'is-idle'}`} data-feedback={feedback ? (feedback.passed ? 'passed' : feedback.technical ? 'technical' : 'needsRevision') : 'none'}>
+            {playing ? (
+              <p class="feedback-line" data-listening={playing}>
+                <Icon name="play" /> {playing === 'mine' ? '내 배치를 듣는 중이에요.' : '목표를 듣는 중이에요.'}
+              </p>
+            ) : null}
+            {feedback?.passed ? (
+              <p class="feedback-line">
+                <Icon name="check" /> <strong>통과했어요.</strong> {slotPassedText(keyName, map.count, scaleName)}
+              </p>
+            ) : null}
+            {messages.slice(0, MAX_MESSAGES).map((m) => (
+              <p key={m} class="feedback-line">
+                <Icon name="alert" /> <strong>{m}</strong>
+              </p>
+            ))}
+            {messages.length > MAX_MESSAGES ? <p class="feedback-more">그 밖에 {messages.length - MAX_MESSAGES}가지가 더 있어요. 돌 위의 ! 표시를 보세요.</p> : null}
+            {feedback?.technical ? (
+              <p class="feedback-line">
+                <Icon name="alert" /> {feedback.messages[0]}
+              </p>
+            ) : null}
+            {notice ? (
+              <p class="feedback-line" data-notice>
+                <Icon name="help" /> {notice}
+              </p>
+            ) : null}
+            {!feedback && !notice && !playing ? <p class="feedback-idle muted">{free ? FREE_IDLE_TEXT : slotIdleLead(placedCount, map.count)}</p> : null}
+          </div>
+        </WorkbenchHeader>
         <div class="inst-row inst-top">
           <SignButton menu={menu} current={selectedEntry?.label ?? '자유로 놀기'} />
           <p class="inst-hand" data-hand={bench.handName()}>

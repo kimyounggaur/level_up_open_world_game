@@ -1,6 +1,6 @@
 // 겹침 화면의 공통 틀: 윗줄(제목, 돌아가기)과 본문. 월드 위에 전체 화면으로 덮는다. Esc와 돌아가기는 어느 화면에서나 닿는다(7.5).
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { Icon } from '../common/Icon';
 import { useNav } from '../common/nav';
 import { Brand } from '../panels/PanelFrame';
@@ -20,8 +20,8 @@ export interface OverlayFrameProps {
 export function OverlayFrame({ title, subtitle, layout = 'page', children, problem, testId }: OverlayFrameProps) {
   const nav = useNav();
   const main = useRef<HTMLElement>(null);
-  // 열리면 본문으로 초점을 옮겨, 화면 낭독기가 제목부터 읽고 키보드 사용자가 월드가 아닌 이 화면 안에서 움직이게 한다
-  useEffect(() => {
+  // 첫 화면을 그리기 전에 본문으로 초점을 옮긴다. 이후 Tab으로 선택한 항목에서 초점을 빼앗지 않는다.
+  useLayoutEffect(() => {
     main.current?.focus({ preventScroll: true });
   }, []);
   return (

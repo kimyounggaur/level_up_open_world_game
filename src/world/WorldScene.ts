@@ -6,7 +6,7 @@ import { plazaLampId, plazaLampSite, plazaLampStates } from '../domain/discovery
 import { stageFloorOf } from '../domain/festival';
 import { bridgeFollowOf } from '../domain/keyBridge';
 import type { WorldSpot } from '../domain/discovery';
-import { frameTuningOf, slotAtPoint, slotBounds } from '../domain/installation';
+import { frameTuningOf, slotAtPoint, slotBounds, STONES_LABEL_TOP } from '../domain/installation';
 import type { PlayInstrumentDef } from '../domain/play';
 import type { LanternState } from '../domain/reaction';
 import type { ResidentDef } from '../domain/residents';
@@ -17,8 +17,8 @@ import { wheelFollowOf, wheelOf, wheelSlotAt, wheelTurnDeg } from '../domain/wat
 import { CHUNK_PAD } from '../domain/world';
 import type { Facing } from '../domain/world';
 import { Store } from '../platform/bridge';
-import type { ViewReport, WorldBridge } from '../platform/bridge';
-import { CameraRig, MENU_BAND, cameraZoom, clampCenter, snapCenter, visibleWorld } from './camera';
+import type { ViewReport, WorldBridge, WorldEvent } from '../platform/bridge';
+import { CameraRig, MENU_BAND, SHOW_MARGIN, cameraZoom, clampCenter, snapCenter, visibleWorld } from './camera';
 import type { CameraPose, ViewSize } from './camera';
 import { chunkName, chunkOrigin, chunkUrl, planChunks } from './chunks';
 import type { ViewRect } from './chunks';
@@ -139,6 +139,11 @@ export class WorldScene extends Phaser.Scene {
   /** 처음 시작할 때 보일 바닥 조각을 고르는 데만 쓴다. 그 뒤의 카메라는 rig가 쥔다 */
   private center: Point;
   private rig: CameraRig | null = null;
+  /** 화면을 돌린 직후에는 새 카메라로 그린 프레임까지 이전 좌표의 터치를 쓰지 않는다. */
+  private resizePending = false;
+  private lastFrameAt = 0;
+  private lastInset = 0;
+  private followingFocus = false;
   private readonly instById = new Map<string, InstallationDef>();
   private layer: InstallationLayer | null = null;
   private lanternLayer: LanternLayer | null = null;
@@ -151,6 +156,8 @@ export class WorldScene extends Phaser.Scene {
   /** 화면 밖 그림 건너뛰기(8-4). 장면이 만들어질 때 카메라를 받아 세운다. 점검용으로 enabled를 꺼서 걸러 내지 않은 화면과 견줄 수 있다 */
   cull!: ViewCull;
   private clock = 0;
+  // An optional presentation pass. The simulation, input and camera remain owned by this scene.
+  onWorldFrame?: (time: number, reduced: boolean, view: ViewRect) => void;
   private player!: Phaser.GameObjects.Container;
   /** 캐릭터 그림(아틀라스의 chr-player-… 틀)과 지금 그린 틀 이름, 걷기 한 바퀴의 진행(0–1) */
   private playerSprite!: Phaser.GameObjects.Image;
@@ -176,9 +183,9 @@ export class WorldScene extends Phaser.Scene {
   preload(): void {
     // 사물 그림은 2배로 구운 한 장이다. 틀을 화면 크기(w, h)로 줄여 그린다(9.3)
     this.load.atlas(OBJECT_ATLAS_KEY, `world/${this.o.atlas.image}`, `world/${this.o.atlas.data}`);
-    this.load.atlas(CHARACTER_ATLAS_KEY, CHARACTER_ATLAS_IMAGE, CHARACTER_ATLAS_DATA);
+    this.load.atlas(CHARACTER_ATLAS_KEY, CHARACTER_ATLAS_IMAGE + __ART_REVISION__, CHARACTER_ATLAS_DATA + __ART_REVISION__);
     for (const [id, asset] of Object.entries(ENVIRONMENT_ART)) {
-      this.load.image(environmentKey(id as keyof typeof ENVIRONMENT_ART), asset.path);
+      this.load.image(environmentKey(id as keyof typeof ENVIRONMENT_ART), asset.path + __ART_REVISION__);
     }
     // 시작할 때 화면에 보이는 바닥 조각만 먼저 올린다. 나머지는 걸으면서 이어서 불러온다
     const size = this.viewSize();
@@ -271,6 +278,24 @@ export class WorldScene extends Phaser.Scene {
     const lane = inst && followsBeat(inst) ? laneOf(inst) : null;
     const shown = inst ? this.o.bridge.installationViews.get().find((v) => v.installationId === inst.installationId) : undefined;
     const timeline = shown?.timeline;
+    let wheelFrame = inst ? wheelFollowOf(inst, timeline) : null;
+    const wheelFocus = this.o.bridge.wheelFocus.get();
+    const tuning = inst ? frameTuningOf(inst) : {};
+    if (inst && wheelFrame && wheelFocus !== 'both') {
+      const w = wheelOf(inst)!;
+      if (wheelFocus === 'lane') {
+        const first = inst.slots[0], last = inst.slots.at(-1)!;
+        const rect = { x: first.x - STONES_LABEL_TOP, y: first.y, w: first.w + STONES_LABEL_TOP, h: last.y + last.h - first.y };
+        wheelFrame = { rect, focus: wheelFrame.alsoShow ?? { x: first.x + first.w / 2, y: first.y + first.h / 2 } };
+      } else {
+        wheelFrame = { rect: { x: w.cx - w.r, y: w.cy - w.r, w: 2 * w.r, h: 2 * w.r }, focus: wheelFrame.focus };
+      }
+    } else if (wheelFrame?.alsoShow && tuning.minZoom && size.width < wheelFrame.rect.w * tuning.minZoom) {
+      // 폭이 모자라면 바퀴의 선택 칸을 우선 따라가되, 왼쪽 띠에서 같은 칸도 한 칸 여유를 두고 보이게 한다.
+      const rightmost = wheelFrame.alsoShow.x + size.width / (2 * tuning.minZoom) - SHOW_MARGIN;
+      const x = Math.min(wheelFrame.focus.x, rightmost);
+      wheelFrame = { rect: wheelFrame.rect, focus: { x, y: wheelFrame.focus.y } };
+    }
     // 물레방아(바퀴와 띠)도 같은 방식이다: 전체가 메뉴 띠와 조작 막대 사이에 들어오면 전체를, 칸이 48 px 아래로 줄 만큼 좁으면 고른 칸을 비춘다(7.3).
     // 종나무(나무 하나, 종탑, 빈터)도 그렇다(6-7c): 위쪽 이름표 띠(열 번호)가 오른쪽 위 메뉴 단추 뒤로 가려지지 않게 메뉴 띠 아래에 담는다.
     // 계단밭(7-1d)도 그렇다: 이름표 띠까지 담고, 온음계 한 칸이 48 px 아래로 줄 만큼 좁으면 고른 열의 고른 높이를 비춘다.
@@ -279,20 +304,29 @@ export class WorldScene extends Phaser.Scene {
       lane && inst
         ? beatFollowOf(lane, timeline)
         : inst
-          ? (bellFollowOf(inst, shown?.bells) ?? wheelFollowOf(inst, timeline) ?? terraceFollowOf(inst, shown?.terrace) ?? bridgeFollowOf(inst, shown?.bridge, { width: size.width, height: size.height, bottomInset: this.o.bridge.bottomInset.get() }))
+          ? (bellFollowOf(inst, shown?.bells) ?? wheelFrame ?? terraceFollowOf(inst, shown?.terrace) ?? bridgeFollowOf(inst, shown?.bridge, { width: size.width, height: size.height, bottomInset: this.o.bridge.bottomInset.get() }))
           : null;
+    // 크기나 패널이 바뀌면 같은 프레임에 새 좌표를 쓴다. 느린 프레임에는 이미 지난 박을 뒤늦게 따라가지 않는다.
+    const previous = this.rig!.pose;
+    const inset = this.o.bridge.bottomInset.get();
+    const delayed = deltaMs >= 100 || _time - this.lastFrameAt >= 100;
+    const reframe = this.resizePending || (this.rig!.framing && (inset !== this.lastInset || delayed));
+    this.lastFrameAt = _time;
+    this.lastInset = inset;
     const pose = this.rig!.step({
       dt,
       view: size,
       target: p,
       frame: follow ? follow.rect : inst ? slotBounds(inst) : null,
       ...(follow ? { focus: follow.focus, topInset: follow.reserveMenu === false ? 0 : MENU_BAND, ...(follow.alsoShow ? { alsoShow: follow.alsoShow } : {}) } : {}),
-      ...(inst ? frameTuningOf(inst) : {}),
-      bottomInset: this.o.bridge.bottomInset.get(),
-      snap: rt.consumeSnap(),
+      ...tuning,
+      bottomInset: inset,
+      snap: rt.consumeSnap() || reframe,
       reduce,
     });
+    this.followingFocus = !!follow && (pose.center.x !== previous.center.x || pose.center.y !== previous.center.y || pose.zoom !== previous.zoom);
     this.applyPose(pose);
+    this.resizePending = false;
     const seen = this.viewRect(pose.center, size, pose.zoom);
     // 화면 밖 그래픽을 거른다(8-4). 이 프레임의 자세로 정하므로 바로 이동한 첫 프레임에도 새 자리가 그려진다
     this.cull.update(seen);
@@ -316,6 +350,7 @@ export class WorldScene extends Phaser.Scene {
     this.festivalLayer?.update(this.clock, reduce);
     this.playLayer?.update(this.clock, reduce);
     this.residentLayer?.update(this.clock, reduce);
+    this.onWorldFrame?.(this.clock, reduce, seen);
   }
 
   // ───── 카메라 ─────
@@ -354,6 +389,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private onResize(): void {
+    this.resizePending = true;
     const size = this.viewSize();
     this.cameras.resize(size.width, size.height);
     const pose = this.rig?.pose;
@@ -458,8 +494,19 @@ export class WorldScene extends Phaser.Scene {
     this.player.setPosition(p.x, p.y + look.bob);
   }
 
+  /** 같은 입력에서 바뀐 커서·오류 표시를 안내 글과 함께 갱신한다. 저속 기기에서 이전 프레임이 남지 않게 한다. */
+  private pressSlot(event: Extract<WorldEvent, { type: 'slot-pressed' }>): void {
+    const bridge = this.o.bridge;
+    const before = bridge.installationViews.get();
+    bridge.events.send(event);
+    if (before !== bridge.installationViews.get()) {
+      this.layer?.update(this.clock, this.o.reduceMotion());
+      this.followingFocus = true;
+    }
+  }
+
   private onPointer(pointer: Phaser.Input.Pointer): void {
-    if (pointer.rightButtonDown()) return;
+    if (this.resizePending || pointer.rightButtonDown()) return;
     const w = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
     // 설치물 모드에서는 걷지 않는다. 돌을 누르면 '이 자리를 눌렀다'고 알리고, 돌 밖은 아무 일도 없다(4.2, W-4)
     const mode = this.o.bridge.installationMode.get();
@@ -470,10 +517,11 @@ export class WorldScene extends Phaser.Scene {
       const wheel = inst ? wheelOf(inst) : null;
       if (inst && wheel && lane) {
         const playTick = this.o.bridge.installationViews.get().find((v) => v.installationId === inst.installationId)?.timeline?.playTick ?? null;
-        const turn = this.o.reduceMotion() ? 0 : wheelTurnDeg(wheel, playTick);
+        const turn = this.layer?.debug().find(i => i.installationId === inst.installationId)?.wheel?.turnDeg
+          ?? (this.o.reduceMotion() ? 0 : wheelTurnDeg(wheel, playTick));
         const wheelSlot = wheelSlotAt(wheel, w.x, w.y, turn);
         if (wheelSlot !== null) {
-          this.o.bridge.events.send({ type: 'slot-pressed', installationId: mode.installationId, slot: wheelSlot, tick: slotStartTick(lane, wheelSlot) });
+          this.pressSlot({ type: 'slot-pressed', installationId: mode.installationId, slot: wheelSlot, tick: slotStartTick(lane, wheelSlot) });
           return;
         }
       }
@@ -483,7 +531,7 @@ export class WorldScene extends Phaser.Scene {
         // 계단밭의 열은 높이가 중요하다: 눌린 세로 좌표를 온음계 칸 수로 바꿔 보낸다(W-3: 시간이 아니라 높이만 넘어간다). 열 끝의 반 칸 경계는 범위 안으로 맞춘다
         const field = inst ? terraceMapOf(inst) : null;
         const step = field ? terraceStepAtPress(field, w.y) : null;
-        this.o.bridge.events.send({ type: 'slot-pressed', installationId: mode.installationId, slot, ...(lane ? { tick: tickAtSlotPoint(lane, slot, w.x, w.y) } : {}), ...(step !== null ? { step } : {}) });
+        this.pressSlot({ type: 'slot-pressed', installationId: mode.installationId, slot, ...(lane ? { tick: tickAtSlotPoint(lane, slot, w.x, w.y) } : {}), ...(step !== null ? { step } : {}) });
       }
       return;
     }
@@ -537,7 +585,7 @@ export class WorldScene extends Phaser.Scene {
       clock: this.clock,
       fades: this.fades,
       framing: this.rig.framing,
-      transitioning: this.rig.transitioning,
+      transitioning: this.rig.transitioning || this.followingFocus,
       installations: this.layer?.debug() ?? [],
       lanterns: this.lanternLayer?.debug() ?? [],
       spots: this.spotLayer?.debug() ?? [],

@@ -16,7 +16,7 @@ import { fillTemplate } from '../../domain/feedback';
 import { useController, useStore } from '../common/hooks';
 import { Icon } from '../common/Icon';
 import type { InstallationController } from './controller';
-import { BarButton, SignButton, SignList, useBottomInset, useSignMenu } from './hudParts';
+import { WorkbenchHeader, BarButton, SignButton, SignList, useBottomInset, useSignMenu } from './hudParts';
 import type { HudIconName } from './hudParts';
 
 export interface StageHudProps {
@@ -153,46 +153,48 @@ export function StageHud({ bridge, controller, installation, stage, onNavigate, 
       </div>
 
       <div class="inst-main" ref={mainRef}>
-        <div class={`feedback inst-feedback ${feedback ? (feedback.passed ? 'is-ok' : feedback.technical ? 'is-tech' : 'is-error') : 'is-idle'}`} data-feedback={feedback ? (feedback.passed ? 'passed' : feedback.technical ? 'technical' : 'needsRevision') : 'none'}>
-          {playing ? (
-            <p class="feedback-line" data-listening={playing}>
-              <Icon name="play" /> {playing === 'mine' ? (free ? '내 가락을 듣는 중이에요.' : '내 곡을 듣는 중이에요.') : '목표를 듣는 중이에요.'} <span class="muted">({controller.scopeLabel()})</span>
-            </p>
-          ) : null}
-          {songName ? (
-            <p class="feedback-line" data-listening="song">
-              <Icon name="play" /> {fillTemplate('{name:을를} 듣는 중이에요.', { name: songName })}
-            </p>
-          ) : null}
-          {feedback?.passed ? (
-            <p class="feedback-line">
-              <Icon name="check" /> <strong>통과했어요.</strong> {STAGE_PASSED_TEXT}
-            </p>
-          ) : null}
-          {messages.slice(0, MAX_MESSAGES).map((m) => (
-            <p key={m} class="feedback-line">
-              <Icon name="alert" /> <strong>{m}</strong>
-            </p>
-          ))}
-          {messages.length > MAX_MESSAGES ? <p class="feedback-more">그 밖에 {messages.length - MAX_MESSAGES}가지가 더 있어요. 바닥 칸의 ! 표시를 보세요.</p> : null}
-          {feedback?.technical ? (
-            <p class="feedback-line">
-              <Icon name="alert" /> {feedback.messages[0]}
-            </p>
-          ) : null}
-          {notice ? (
-            <p class="feedback-line" data-notice>
-              <Icon name="help" /> {notice}
-            </p>
-          ) : null}
-          {!feedback && !notice && !busy ? <p class="feedback-idle muted">{free ? stageFreeIdleText(used.length, fullCells) : stageIdleText(used.length, fullCells)}</p> : null}
-          {/* 작은 세로 휴대폰에서는 위의 긴 안내 대신 이 한 줄만 보인다(installation.css). 긴 안내는 화면 낭독기가 읽는다 */}
-          {!feedback && !notice && !busy ? (
-            <p class="feedback-idle-short muted" aria-hidden="true">
-              {stageIdleShort(used.length, fullCells)}
-            </p>
-          ) : null}
-        </div>
+        <WorkbenchHeader>
+          <div class={`feedback inst-feedback ${feedback ? (feedback.passed ? 'is-ok' : feedback.technical ? 'is-tech' : 'is-error') : 'is-idle'}`} data-feedback={feedback ? (feedback.passed ? 'passed' : feedback.technical ? 'technical' : 'needsRevision') : 'none'}>
+            {playing ? (
+              <p class="feedback-line" data-listening={playing}>
+                <Icon name="play" /> {playing === 'mine' ? (free ? '내 가락을 듣는 중이에요.' : '내 곡을 듣는 중이에요.') : '목표를 듣는 중이에요.'} <span class="muted">({controller.scopeLabel()})</span>
+              </p>
+            ) : null}
+            {songName ? (
+              <p class="feedback-line" data-listening="song">
+                <Icon name="play" /> {fillTemplate('{name:을를} 듣는 중이에요.', { name: songName })}
+              </p>
+            ) : null}
+            {feedback?.passed ? (
+              <p class="feedback-line">
+                <Icon name="check" /> <strong>통과했어요.</strong> {STAGE_PASSED_TEXT}
+              </p>
+            ) : null}
+            {messages.slice(0, MAX_MESSAGES).map((m) => (
+              <p key={m} class="feedback-line">
+                <Icon name="alert" /> <strong>{m}</strong>
+              </p>
+            ))}
+            {messages.length > MAX_MESSAGES ? <p class="feedback-more">그 밖에 {messages.length - MAX_MESSAGES}가지가 더 있어요. 바닥 칸의 ! 표시를 보세요.</p> : null}
+            {feedback?.technical ? (
+              <p class="feedback-line">
+                <Icon name="alert" /> {feedback.messages[0]}
+              </p>
+            ) : null}
+            {notice ? (
+              <p class="feedback-line" data-notice>
+                <Icon name="help" /> {notice}
+              </p>
+            ) : null}
+            {!feedback && !notice && !busy ? <p class="feedback-idle muted">{free ? stageFreeIdleText(used.length, fullCells) : stageIdleText(used.length, fullCells)}</p> : null}
+            {/* 작은 세로 휴대폰에서는 위의 긴 안내 대신 이 한 줄만 보인다(installation.css). 긴 안내는 화면 낭독기가 읽는다 */}
+            {!feedback && !notice && !busy ? (
+              <p class="feedback-idle-short muted" aria-hidden="true">
+                {stageIdleShort(used.length, fullCells)}
+              </p>
+            ) : null}
+          </div>
+        </WorkbenchHeader>
 
         <div class="inst-row inst-top">
           <SignButton menu={menu} current={selectedEntry?.label ?? '합주 무대'} />

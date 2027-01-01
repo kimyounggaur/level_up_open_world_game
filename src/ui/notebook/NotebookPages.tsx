@@ -2,7 +2,7 @@
 // 발견: 찾은 것은 이름과 다시 듣기(쪽지는 설명 글과 이어진 도전), 못 찾은 것은 빈칸만. 어디에 있는지도, 몇 개 남았는지도 말하지 않는다(3.6, 6.7).
 // 내 곡: 저장한 자유 가락의 다시 듣기, 이름 바꾸기, 지우기. 지우기는 사람이 여기서만 하고, 한 번 더 확인한다(W-6의 '사라지지 않음'은 앱이 알아서 지우지 않는다는 뜻이다).
 // 끌지 않아도 모두 된다(W-4). 쪽을 떠나거나 수첩을 닫으면 듣던 소리는 멈춘다.
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { ContentCatalog, STATE_LABEL_KO, isSelectable } from '../../domain/catalog';
 import { CREATION_NAME_MAX, describeCreation } from '../../domain/creation';
 import type { Creation } from '../../domain/creation';
@@ -139,7 +139,7 @@ export function DiscoveriesPage({ discoveries, melody, controller, catalog, pane
 function RenameForm({ initial, onSubmit, onCancel }: { initial: string; onSubmit: (name: string) => void; onCancel: () => void }) {
   const [draft, setDraft] = useState(initial);
   const input = useRef<HTMLInputElement | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     input.current?.focus();
     input.current?.select();
   }, []);
@@ -201,7 +201,7 @@ export function CreationsPage({ melody, controller }: CreationsPageProps) {
   // 단추를 누르면 그 단추가 사라지고 다른 칸이 나온다. 초점이 문서 처음으로 날아가지 않게 옮겨 준다:
   // 이름을 바꾸거나 곡을 지우면 결과를 알리는 글로(화면 낭독기가 이어 읽는다), 지우기를 누르면 확인 상자의 '그만두기'로(되돌릴 수 없는 일의 기본은 안전한 쪽),
   // 이름 바꾸기나 지우기를 그만두면 처음 눌렀던 단추로 돌아간다
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (moveFocus.current) {
       moveFocus.current = false;
       statusRef.current?.focus();

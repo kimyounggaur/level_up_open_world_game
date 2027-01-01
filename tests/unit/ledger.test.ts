@@ -335,10 +335,10 @@ describe('실제 저장소의 대장(8-1)', () => {
     expect(issues.length).toBe(3);
   });
 
-  it('운영 의존성 아홉 개(MIT 여덟, 0BSD 하나)가 모두 대장에 있다', () => {
+  it('운영 의존성 열 개(MIT 아홉, 0BSD 하나)가 모두 대장에 있다', () => {
     const pk = productionPackages(root);
-    expect(pk.map((p) => p.name)).toEqual(['@babel/runtime', 'automation-events', 'eventemitter3', 'phaser', 'preact', 'standardized-audio-context', 'tone', 'tslib', 'vexflow']);
-    expect(pk.filter((p) => p.license === 'MIT').length).toBe(8);
+    expect(pk.map((p) => p.name)).toEqual(['@babel/runtime', 'automation-events', 'eventemitter3', 'phaser', 'preact', 'standardized-audio-context', 'three', 'tone', 'tslib', 'vexflow']);
+    expect(pk.filter((p) => p.license === 'MIT').length).toBe(9);
     expect(pk.filter((p) => p.license === '0BSD').length).toBe(1);
     for (const p of pk) {
       const e = ledger.entries.find((x) => x.kind === '라이브러리' && x.ids.includes(p.name));
@@ -475,7 +475,7 @@ describe('제3자 고지 파일(8-1)', () => {
     expect(fs.readFileSync(path.join(root, NOTICES_FILE), 'utf-8')).toBe(text);
   });
 
-  it('운영 의존성 아홉 개와 글꼴 둘의 저작권 표기와 라이선스 원문이 모두 들어 있다', () => {
+  it('운영 의존성 열 개와 글꼴 둘의 저작권 표기와 라이선스 원문이 모두 들어 있다', () => {
     for (const name of productionPackages(root).map((p) => p.name)) {
       const dir = path.join(root, 'node_modules', name);
       const licenseName = fs.readdirSync(dir).find((n) => /^(LICENSE|LICENCE|COPYING)(\.(md|txt))?$/i.test(n))!;

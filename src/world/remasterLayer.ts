@@ -6,7 +6,7 @@ import { FONT } from './installations/palette';
 export function placeArtwork(scene: Phaser.Scene, p: ArtPlacement): Phaser.GameObjects.Image {
   const t = artTransform(p);
   const image = scene.add.image(p.x, p.y, environmentKey(p.asset))
-    .setOrigin(t.ax, t.ay).setDisplaySize(t.width, t.height).setDepth(p.depth);
+    .setOrigin(t.ax, t.ay).setDisplaySize(t.width, t.height).setDepth(p.depth).setData("placement", p);
   if (p.rotation) {
     // The bridge rotates about its centre, keeping its walking surface on the
     // original east-west route rather than swinging it around a foot anchor.
