@@ -1,7 +1,7 @@
 // 설치물 모드의 화면(돌 작업대 InstallationHud, 합주 무대 StageHud)이 함께 쓰는 조각: 조작 막대 단추, 표지판 목록과 그 초점 관리, 막대 높이를 월드에 알리기.
 // 두 화면은 같은 모양의 단추와 같은 표지판 목록을 쓰므로, 한쪽만 고쳐서 어긋나지 않게 한곳에 둔다.
-import { useEffect, useRef, useState } from 'preact/hooks';
-import type { RefObject } from 'preact';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import type { ComponentChildren, RefObject } from 'preact';
 import type { WorldBridge } from '../../platform/bridge';
 import { Icon } from '../common/Icon';
 import type { InstallationController, SignEntry } from './controller';
@@ -26,6 +26,11 @@ export interface BarButtonProps {
   onRun: () => void;
 }
 
+const COMPACT_ACTION: Readonly<Record<string, string>> = {
+  'cursor-left': '이전', 'cursor-right': '다음', 'hear-mine': '듣기', 'hear-target': '목표',
+  'view-panel': '패널', undo: '취소', redo: '다시', check: '확인',
+};
+
 /** 조작 막대의 단추: 그림(또는 글자) + 짧은 글 + 키 이름. 화면 낭독기는 label을 읽는다 */
 export function BarButton({ action, label, icon, glyph, keyName, disabled, pressed, primary, short, onRun }: BarButtonProps) {
   return (
@@ -33,6 +38,7 @@ export function BarButton({ action, label, icon, glyph, keyName, disabled, press
       type="button"
       class={`btn inst-btn${primary ? ' btn-primary' : ' btn-quiet'}`}
       data-action={action}
+      data-compact-label={COMPACT_ACTION[action]}
       aria-label={label}
       {...(keyName ? { 'aria-keyshortcuts': keyName } : {})}
       {...(pressed !== undefined ? { 'aria-expanded': pressed } : {})}
@@ -51,7 +57,7 @@ export function BarButton({ action, label, icon, glyph, keyName, disabled, press
  * 표지판 목록, 도움 카드, 확인 결과는 이 영역 위에 떠서 높이를 바꾸지 않는다. 그래서 열고 닫아도 카메라가 흔들리지 않는다.
  */
 export function useBottomInset(bridge: WorldBridge, installationId: string | null, mainRef: RefObject<HTMLElement>): void {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = mainRef.current;
     if (!el || !installationId) return;
     const publish = (): void => {
@@ -89,7 +95,8 @@ export function useSignMenu(): SignMenu {
   const listRef = useRef<HTMLUListElement | null>(null);
   const wasOpen = useRef(false);
 
-  useEffect(() => {
+  // 목록이 보이는 첫 프레임부터 화살표 키가 선택 항목에 전달되도록 한다.
+  useLayoutEffect(() => {
     if (open) {
       const list = listRef.current;
       const target = list?.querySelector<HTMLButtonElement>('.inst-sign-item.is-selected') ?? list?.querySelector<HTMLButtonElement>('.inst-sign-item');
@@ -168,5 +175,38 @@ export function SignButton({ menu, current }: SignButtonProps) {
       <strong class="inst-sign-current">{current}</strong>
       <Icon name={menu.open ? 'up' : 'down'} />
     </button>
+  );
+}
+
+/** 한 화면에 다 담기 어려운 조작대는 안내와 더보기 단추만 고정하고 나머지 도구를 아래에서 스크롤한다. */
+export function WorkbenchHeader({ children }: { children: ComponentChildren }) {
+  const query = '(max-width: 600px) and (max-height: 860px), (orientation: portrait) and (max-width: 400px), (orientation: landscape) and (max-height: 520px)';
+  const [compact, setCompact] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(query).matches);
+  useLayoutEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const screen = window.matchMedia(query);
+    const sync = () => setCompact(screen.matches);
+    sync();
+    screen.addEventListener('change', sync);
+    return () => screen.removeEventListener('change', sync);
+  }, []);
+  const [tools, setTools] = useState(() => typeof window !== 'undefined' && window.innerHeight >= 820);
+  const [detail, setDetail] = useState(false);
+  if (!compact) return <>{children}</>;
+  return (
+    <div class="inst-result">
+      {children}
+      <button type="button" class="inst-disclosure" data-mobile-detail aria-expanded={detail}
+        aria-label={detail ? '안내 줄이기' : '안내와 결과 전문 보기'} onClick={() => setDetail(!detail)}>
+        <Icon name={detail ? 'up' : 'down'} />
+      </button>
+      <button type="button" class="inst-disclosure" data-mobile-tools aria-expanded={tools}
+        onClick={e => {
+          e.currentTarget.closest('.inst-main')?.scrollTo?.(0, 0);
+          setTools(!tools);
+        }}>
+        {tools ? '접기' : '도구'}
+      </button>
+    </div>
   );
 }

@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HOME_HASH, closeTo, isExploring, navigateTo, overlayHash, parseRoute, startRouter } from '../platform/router';
 import type { Route, RouterWindow } from '../platform/router';
+import { Studio } from './remaster3d/Menu';
 import { Hud } from '../ui/hud/Hud';
 import { useController, useStore, useTouchOnly } from '../ui/common/hooks';
 import { NavContext } from '../ui/common/nav';
@@ -118,7 +119,8 @@ export function App({ ctx, win = window, worldParent }: AppProps) {
   // 주민(악사)에게 말을 걸었다(1.5, 7-6): 그 주민의 한 줄이 마을 위에 카드로 뜬다. 말은 걸 때 한 번 만들고(떠 있는 동안 바뀌지 않는다) 저장하지 않는다. 다른 화면으로 가면 닫는다
   const [talk, setTalk] = useState<{ resident: ResidentDef; say: ResidentSay } | null>(null);
   const talkOpen = talk !== null && route.kind === 'home';
-  const modalOpen = introOpen || noteOpen || festivalOpen || talkOpen;
+  const [studioOpen,setStudioOpen]=useState(false);
+  const modalOpen = studioOpen || introOpen || noteOpen || festivalOpen || talkOpen;
   useEffect(() => {
     if (route.kind !== 'home') {
       setNote(null);
@@ -344,6 +346,7 @@ export function App({ ctx, win = window, worldParent }: AppProps) {
   } else {
     body = (
       <>
+        {!inInstallation && (!modalOpen || studioOpen) && <Studio world={world} reduce={effectiveReducedMotion(settings)} open={studioOpen} toggle={setStudioOpen} />}
         <Hud bridge={world.bridge} map={world.map} controller={controller} reaction={ctx.reaction} ripples={ripples} touchOnly={touchOnly} onNavigate={nav.go} inert={modalOpen} quiet={inInstallation} />
         {inInstallation ? (
           stageBench ? (

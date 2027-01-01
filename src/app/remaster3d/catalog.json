@@ -1,0 +1,290 @@
+{
+  "B001": {
+    "farModel": "",
+    "name": "음자리 공방",
+    "asset": "bld-h1-pitch-workshop",
+    "model": "assets/remaster/models/B001-248d372a7219.glb.gz",
+    "preview": "assets/remaster/models/B001-464c57de235b.webp",
+    "game": "assets/remaster/models/B001g-dc6d695aae0d.webp",
+    "bytes": 659205
+  },
+  "B002": {
+    "farModel": "",
+    "name": "리듬 공방",
+    "asset": "bld-h2-rhythm-workshop",
+    "model": "assets/remaster/models/B002-94a98edd9e17.glb.gz",
+    "preview": "assets/remaster/models/B002-c1c799c356a6.webp",
+    "game": "assets/remaster/models/B002g-898bcda522ae.webp",
+    "bytes": 670747
+  },
+  "B003": {
+    "farModel": "",
+    "name": "화음 공방",
+    "asset": "bld-h3-harmony-workshop",
+    "model": "assets/remaster/models/B003-811afca7a5b0.glb.gz",
+    "preview": "assets/remaster/models/B003-24b102070bfb.webp",
+    "game": "assets/remaster/models/B003g-30ab2fb258ec.webp",
+    "bytes": 601876
+  },
+  "B004": {
+    "farModel": "",
+    "name": "합주 무대",
+    "asset": "bld-ensemble-stage",
+    "model": "assets/remaster/models/B004-b583b03e47ec.glb.gz",
+    "preview": "assets/remaster/models/B004-761210105d4a.webp",
+    "game": "assets/remaster/models/B004g-613e2edab40e.webp",
+    "bytes": 281212
+  },
+  "B005": {
+    "farModel": "",
+    "name": "음계 길 정자",
+    "asset": "lm-scale-trail-gazebo",
+    "model": "assets/remaster/models/B005-d921dc96b295.glb.gz",
+    "preview": "assets/remaster/models/B005-490409779849.webp",
+    "game": "assets/remaster/models/B005g-3bc28d169d0d.webp",
+    "bytes": 202661
+  },
+  "C001": {
+    "farModel": "",
+    "name": "음악 탐험가",
+    "asset": "00_player",
+    "model": "assets/remaster/models/C001-b47b6eea2739.glb.gz",
+    "preview": "assets/remaster/models/C001-4264fa349ea3.webp",
+    "game": "assets/remaster/models/C001g-70158b7f77c5.webp",
+    "bytes": 229981
+  },
+  "C002": {
+    "farModel": "assets/remaster/models/C002f-d611044410c6.glb.gz",
+    "name": "화음 악사",
+    "asset": "01_bed_harmony",
+    "model": "assets/remaster/models/C002-666b478f1527.glb.gz",
+    "preview": "assets/remaster/models/C002-de86cc5fb43d.webp",
+    "game": "assets/remaster/models/C002g-a58c4d650b61.webp",
+    "bytes": 195652
+  },
+  "C003": {
+    "farModel": "assets/remaster/models/C003f-c73c23b99622.glb.gz",
+    "name": "가락 악사",
+    "asset": "02_melody_flute",
+    "model": "assets/remaster/models/C003-36ba4cfeddf2.glb.gz",
+    "preview": "assets/remaster/models/C003-3524c43a3d8f.webp",
+    "game": "assets/remaster/models/C003g-b0ab80b59c2a.webp",
+    "bytes": 199856
+  },
+  "C004": {
+    "farModel": "assets/remaster/models/C004f-c8ec17df7ed0.glb.gz",
+    "name": "타악 악사",
+    "asset": "03_percussion_tambourine",
+    "model": "assets/remaster/models/C004-c9df8e921dba.glb.gz",
+    "preview": "assets/remaster/models/C004-97540cabed4b.webp",
+    "game": "assets/remaster/models/C004g-1a6f8ae4656e.webp",
+    "bytes": 198715
+  },
+  "C005": {
+    "farModel": "assets/remaster/models/C005f-d53ad912c941.glb.gz",
+    "name": "베이스 악사",
+    "asset": "04_bass_strings",
+    "model": "assets/remaster/models/C005-5acf8d65dca2.glb.gz",
+    "preview": "assets/remaster/models/C005-0d3332d7c407.webp",
+    "game": "assets/remaster/models/C005g-ce057c708003.webp",
+    "bytes": 194022
+  },
+  "C006": {
+    "farModel": "assets/remaster/models/C006f-79249f37abfb.glb.gz",
+    "name": "달리는 음 악사",
+    "asset": "05_runner_xylophone",
+    "model": "assets/remaster/models/C006-bcf28a0ba59e.glb.gz",
+    "preview": "assets/remaster/models/C006-ec1e41f1b860.webp",
+    "game": "assets/remaster/models/C006g-b04c3ab49e69.webp",
+    "bytes": 195000
+  },
+  "C007": {
+    "farModel": "assets/remaster/models/C007f-dce58c2120ff.glb.gz",
+    "name": "꾸밈음 악사",
+    "asset": "06_ornament_triangle",
+    "model": "assets/remaster/models/C007-6b8d979db838.glb.gz",
+    "preview": "assets/remaster/models/C007-43df7f7f1872.webp",
+    "game": "assets/remaster/models/C007g-158d144cbe03.webp",
+    "bytes": 194565
+  },
+  "C008": {
+    "farModel": "assets/remaster/models/C008f-fa3169ce0470.glb.gz",
+    "name": "북 악사",
+    "asset": "07_pulse_drum",
+    "model": "assets/remaster/models/C008-d7eb7d04f519.glb.gz",
+    "preview": "assets/remaster/models/C008-663b9221a874.webp",
+    "game": "assets/remaster/models/C008g-c72ff7889486.webp",
+    "bytes": 194559
+  },
+  "I001": {
+    "farModel": "",
+    "name": "우쿨렐레",
+    "asset": "I001",
+    "model": "assets/remaster/models/I001-dae640dbd1a0.glb.gz",
+    "preview": "assets/remaster/models/I001-b4f63956fc14.webp",
+    "game": "assets/remaster/models/I001g-7f8b14cde8ac.webp",
+    "bytes": 45365
+  },
+  "I002": {
+    "farModel": "",
+    "name": "손종",
+    "asset": "I002",
+    "model": "assets/remaster/models/I002-2c89234be28b.glb.gz",
+    "preview": "assets/remaster/models/I002-42583231cbd9.webp",
+    "game": "assets/remaster/models/I002g-b753038a216c.webp",
+    "bytes": 29931
+  },
+  "I003": {
+    "farModel": "",
+    "name": "가로 플루트",
+    "asset": "I003",
+    "model": "assets/remaster/models/I003-f9cbd5669029.glb.gz",
+    "preview": "assets/remaster/models/I003-c5afd1b50385.webp",
+    "game": "assets/remaster/models/I003g-7b73154873e1.webp",
+    "bytes": 38570
+  },
+  "I004": {
+    "farModel": "",
+    "name": "탬버린",
+    "asset": "I004",
+    "model": "assets/remaster/models/I004-e6d28cf5f113.glb.gz",
+    "preview": "assets/remaster/models/I004-fcbddf313785.webp",
+    "game": "assets/remaster/models/I004g-6259dc3e09b7.webp",
+    "bytes": 31769
+  },
+  "I005": {
+    "farModel": "",
+    "name": "베이스",
+    "asset": "I005",
+    "model": "assets/remaster/models/I005-d946fb43ffc4.glb.gz",
+    "preview": "assets/remaster/models/I005-d01f13364989.webp",
+    "game": "assets/remaster/models/I005g-902a32791958.webp",
+    "bytes": 43486
+  },
+  "I006": {
+    "farModel": "",
+    "name": "다섯 음판과 채",
+    "asset": "I006",
+    "model": "assets/remaster/models/I006-9c1786307b74.glb.gz",
+    "preview": "assets/remaster/models/I006-64a3d9e661ae.webp",
+    "game": "assets/remaster/models/I006g-6962e95efeeb.webp",
+    "bytes": 15661
+  },
+  "I007": {
+    "farModel": "",
+    "name": "트라이앵글",
+    "asset": "I007",
+    "model": "assets/remaster/models/I007-cab8db11610f.glb.gz",
+    "preview": "assets/remaster/models/I007-9d11c3f1d35a.webp",
+    "game": "assets/remaster/models/I007g-99ac3e29f0ab.webp",
+    "bytes": 3529
+  },
+  "I008": {
+    "farModel": "",
+    "name": "북과 북채",
+    "asset": "I008",
+    "model": "assets/remaster/models/I008-b2dd0213bb6d.glb.gz",
+    "preview": "assets/remaster/models/I008-95db6b665b25.webp",
+    "game": "assets/remaster/models/I008g-280c04e5e9aa.webp",
+    "bytes": 38105
+  },
+  "L001": {
+    "farModel": "",
+    "name": "오선 언덕 풍향계",
+    "asset": "lm-staff-hill-windvane",
+    "model": "assets/remaster/models/L001-f2a84113b8fe.glb.gz",
+    "preview": "assets/remaster/models/L001-7cb404a17015.webp",
+    "game": "assets/remaster/models/L001g-1a7217fbdd3e.webp",
+    "bytes": 170663
+  },
+  "L002": {
+    "farModel": "",
+    "name": "건반 늪 기준음 탑",
+    "asset": "lm-key-marsh-tuning-tower",
+    "model": "assets/remaster/models/L002-0b140fcc457d.glb.gz",
+    "preview": "assets/remaster/models/L002-7e3d1a39fe80.webp",
+    "game": "assets/remaster/models/L002g-c507f7c54d9f.webp",
+    "bytes": 95611
+  },
+  "L003": {
+    "farModel": "",
+    "name": "종나무 숲 메아리 벽",
+    "asset": "lm-bell-grove-echo-wall",
+    "model": "assets/remaster/models/L003-b98c98ac23d2.glb.gz",
+    "preview": "assets/remaster/models/L003-816a1f31ad7a.webp",
+    "game": "assets/remaster/models/L003g-1bc3cd285ac5.webp",
+    "bytes": 205326
+  },
+  "L004": {
+    "farModel": "",
+    "name": "박자 강가 물레방아 외관",
+    "asset": "lm-beat-river-waterwheel-shell",
+    "model": "assets/remaster/models/L004-0dc28f320041.glb.gz",
+    "preview": "assets/remaster/models/L004-d6a90c8eef8b.webp",
+    "game": "assets/remaster/models/L004g-8cb16d634b00.webp",
+    "bytes": 399634
+  },
+  "L005": {
+    "farModel": "",
+    "name": "종나무 숲 종탑 외관",
+    "asset": "lm-bell-grove-bell-tower-shell",
+    "model": "assets/remaster/models/L005-26dc320bd66a.glb.gz",
+    "preview": "assets/remaster/models/L005-7a2a89d7c281.webp",
+    "game": "assets/remaster/models/L005g-dcb9313c9033.webp",
+    "bytes": 380696
+  },
+  "P001": {
+    "farModel": "assets/remaster/models/P001f-0b34ac8a2643.glb.gz",
+    "name": "음악 마을 나무",
+    "asset": "prop-village-tree",
+    "model": "assets/remaster/models/P001-0492907b4f14.glb.gz",
+    "preview": "assets/remaster/models/P001-f3366c875c43.webp",
+    "game": "assets/remaster/models/P001g-4f06ee630df7.webp",
+    "bytes": 194554
+  },
+  "P002": {
+    "farModel": "assets/remaster/models/P002f-dbb48d7c613d.glb.gz",
+    "name": "종나무 숲 나무",
+    "asset": "prop-bell-grove-tree",
+    "model": "assets/remaster/models/P002-82ad0831388e.glb.gz",
+    "preview": "assets/remaster/models/P002-b48957cd723a.webp",
+    "game": "assets/remaster/models/P002g-965d342d7abc.webp",
+    "bytes": 210841
+  },
+  "P003": {
+    "farModel": "",
+    "name": "석회암 바위",
+    "asset": "prop-limestone-rock",
+    "model": "assets/remaster/models/P003-056bef4574a7.glb.gz",
+    "preview": "assets/remaster/models/P003-d9095a1cca98.webp",
+    "game": "assets/remaster/models/P003g-2f00820a0033.webp",
+    "bytes": 47966
+  },
+  "P004": {
+    "farModel": "",
+    "name": "길 안내 표지판",
+    "asset": "prop-wayfinding-sign",
+    "model": "assets/remaster/models/P004-ccbddd38f45b.glb.gz",
+    "preview": "assets/remaster/models/P004-5ead7e60304a.webp",
+    "game": "assets/remaster/models/P004g-e05f810c6699.webp",
+    "bytes": 75076
+  },
+  "P005": {
+    "farModel": "",
+    "name": "돌 보행교",
+    "asset": "prop-stone-footbridge",
+    "model": "assets/remaster/models/P005-2a6bd59ad4e9.glb.gz",
+    "preview": "assets/remaster/models/P005-5d3724cc4afb.webp",
+    "game": "assets/remaster/models/P005g-b40c3fee65c8.webp",
+    "bytes": 276514
+  },
+  "P006": {
+    "farModel": "",
+    "name": "놋쇠 등불",
+    "asset": "prop-brass-lantern",
+    "model": "assets/remaster/models/P006-c4f087eb08f8.glb.gz",
+    "preview": "assets/remaster/models/P006-b8a9df2787bd.webp",
+    "game": "assets/remaster/models/P006g-06e930daf3bf.webp",
+    "bytes": 120652
+  }
+}

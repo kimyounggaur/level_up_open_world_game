@@ -206,6 +206,8 @@ export const NO_FESTIVAL: FestivalWorld = { active: false, musicians: [] };
 export const INITIAL_STATUS: WorldStatus = { ready: false, regionId: 'village', near: null, paused: false, walking: false, error: null };
 
 export class WorldBridge {
+  /** Presentation flag only. No scoring or persistent state depends on this. */
+  liveArtwork = false;
   /** 화면이 쓴다: 패널이나 겹침 화면이 열려 있어 월드를 멈춰야 하는가. 사건이 아니라 상태라서, 월드가 늦게 시작해도 값을 읽을 수 있다 */
   readonly pause = new Store<boolean>(false);
   readonly status = new Store<WorldStatus>(INITIAL_STATUS);
@@ -218,6 +220,8 @@ export class WorldBridge {
   readonly installationViews = new Store<readonly InstallationView[]>([]);
   /** 화면 아래를 조작 막대가 가리는 높이(화면 px). 월드가 설치물을 막대 위쪽에 담는 데 쓴다 */
   readonly bottomInset = new Store<number>(0);
+  /** 좁은 세로 화면의 E4 시점만 바꾼다. 초안·선택·재생에는 손대지 않는다. */
+  readonly wheelFocus = new Store<'both' | 'wheel' | 'lane'>('both');
   /** 카메라가 보여 주는 범위. 월드가 덜어서 알린다(0.1초마다, 바뀐 만큼만). 월드가 시작하기 전에는 null이다 */
   readonly view = new Store<ViewReport | null>(null);
   /** 정거장마다 등불의 모습(6.1). 화면이 통과 기록과 다녀간 곳에서 계산해 알리고 월드가 정거장 곁에 그린다. 없는 정거장은 꺼진 등불이다 */

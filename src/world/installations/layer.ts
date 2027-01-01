@@ -219,7 +219,7 @@ export class InstallationLayer {
       if (this.lanes.has(inst.installationId)) {
         const timeline = this.lanes.draw(target, inst, view, active);
         // 물레방아는 같은 초안을 바퀴로도 그린다(띠와 바퀴가 같은 TimelineView를 읽는다)
-        const wheel = this.wheels.draw(target, inst, view, active, reduce);
+        const wheel = this.wheels.draw(this.bridge.liveArtwork && !active ? NO_DRAW : target, inst, view, active, reduce);
         const marks = inst.slots.map((rect) => view?.slots.find((s) => s.slot === rect.slot) ?? EMPTY_MARK(rect.slot));
         const entry: DrawnInstallation = {
           installationId: inst.installationId,

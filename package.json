@@ -42,13 +42,20 @@
   "dependencies": {
     "phaser": "4.2.1",
     "preact": "10.29.8",
+    "three": "0.181.2",
     "tone": "15.1.22",
     "vexflow": "5.0.0"
   },
   "devDependencies": {
+    "@gltf-transform/core": "4.2.1",
+    "@gltf-transform/extensions": "4.2.1",
+    "@gltf-transform/functions": "4.2.1",
     "@types/node": "^22.10.0",
+    "@types/three": "0.181.0",
     "fake-indexeddb": "^6.2.8",
+    "gltf-validator": "2.0.0-dev.3.10",
     "jsdom": "^26.1.0",
+    "meshoptimizer": "0.24.0",
     "playwright-core": "^1.50.0",
     "sharp": "^0.35.5",
     "typescript": "~5.9.0",

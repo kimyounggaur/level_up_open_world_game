@@ -58,6 +58,18 @@ async function boot(opts: { w?: number; h?: number; touch?: boolean; log?: boole
   } else await skipIntro(page, { tap: intro === 'tap' });
   await waitReady(page);
   await waitChunks(page);
+  const visual=process.env.FLOW_VISUAL;
+  if (visual==='live'||visual==='baked') {
+    page.on("console",m=>{if (m.text().includes("Visual fallback")) console.log(m.text());});
+    for (const selector of ['[data-world-mode]', '[data-mode="'+visual+'"]']) {
+      const button=page.locator(selector);
+      await button.waitFor({state:"visible"});
+      if(intro==='key')await button.press('Enter');
+      else if(intro==='tap')await button.tap();
+      else await button.click();
+    }
+    await page.waitForSelector('[data-world-mode="'+visual+'"]');
+  }
   return { ctx, page, errors };
 }
 

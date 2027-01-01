@@ -1,6 +1,6 @@
 // 탐험 화면의 겹침 화면(7.6): 왼쪽 위 지역 이름, 오른쪽 위 메뉴(지도 M, 목록 L, 수첩 N, 소리, 도움, 설정), 아래 가운데 안내 칩.
 // 세로 화면은 아래 탭 막대(지도, 도전, 최근 작업, 도움)와 64 px 상호작용 버튼을 쓴다(시안 B03). 월드(Phaser)와는 WorldBridge로만 말한다.
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import { appendNews, ensembleLabel } from '../../domain/reaction';
 import type { Reaction } from '../../domain/reaction';
 import type { RippleSource } from '../../domain/ripple';
@@ -75,7 +75,8 @@ const MENU: readonly MenuItem[] = [
 function useNews(reaction: ReactionView): readonly string[] {
   const pending = useStore(reaction.pending);
   const [shown, setShown] = useState<readonly string[]>([]);
-  useEffect(() => {
+  // 월드의 발견 표식과 같은 프레임에 낭독기용 알림도 채운다.
+  useLayoutEffect(() => {
     if (pending.length === 0) return;
     const lines = reaction.takePending();
     setShown((prev) => appendNews(prev, lines));
@@ -101,7 +102,7 @@ export function Hud({ bridge, map, controller, reaction, ripples, touchOnly, onN
   const text = near ? chipText(near.name, touchOnly) : '';
   const interact = (): void => bridge.commands.send({ type: 'interact' });
   return (
-    <div class="hud" data-hud {...(inert ? { inert: true } : {})}>
+    <div class="hud" data-hud data-teaching={quiet ? "true" : undefined} {...(inert ? { inert: true } : {})}>
       <div class="hud-corner">
         <p class="hud-region" aria-live="polite" data-region={region.regionId}>
           <span class="hud-region-dot" style={{ background: region.accentColor }} aria-hidden="true" />

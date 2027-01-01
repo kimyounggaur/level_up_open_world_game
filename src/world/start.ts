@@ -100,7 +100,7 @@ export function startWorld(opts: StartWorldOptions): WorldHandle {
       // input with its Canvas renderer when GPU acceleration is unavailable.
       type: Phaser.AUTO,
       parent: opts.parent,
-      backgroundColor: '#DDE5D3',
+      transparent: true,
       scale: { mode: Phaser.Scale.RESIZE, width: '100%', height: '100%' },
       scene,
       // 소리는 Tone.js가 맡는다. Phaser는 소리를 만들지 않는다(W-11: 사용자가 켠 뒤에만 소리가 난다)

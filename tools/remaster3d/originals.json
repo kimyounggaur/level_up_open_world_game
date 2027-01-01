@@ -1,0 +1,484 @@
+{
+  "C001": {
+    "name": "음악 탐험가",
+    "archive": "LevelUp_Character_Sheets_20261118.zip",
+    "path": "00_player/00_player.png",
+    "sha256": "47783b3eeb08f355f9baf360e6c2c230f39d5f828a49bb141dbec6446c9edbcc",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "C002": {
+    "name": "화음 악사",
+    "archive": "LevelUp_Character_Sheets_20261118.zip",
+    "path": "01_bed_harmony/01_bed_harmony.png",
+    "sha256": "d0a032629368f13981e17d96c7a06ec61dbaacc0dffd21f558efc97d7fe5e278",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "C003": {
+    "name": "가락 악사",
+    "archive": "LevelUp_Character_Sheets_20261118.zip",
+    "path": "02_melody_flute/02_melody_flute.png",
+    "sha256": "02d33ba9e93c007d328025705cb5c5bab9175d77b9fd83b8df8a3f4be040e531",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "C004": {
+    "name": "타악 악사",
+    "archive": "LevelUp_Character_Sheets_20261118.zip",
+    "path": "03_percussion_tambourine/03_percussion_tambourine.png",
+    "sha256": "105ac34b612e5c14688179a69cb3ee2399203f66c970b5a4f79d3895dbcec792",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "C005": {
+    "name": "베이스 악사",
+    "archive": "LevelUp_Character_Sheets_20261118.zip",
+    "path": "04_bass_strings/04_bass_strings.png",
+    "sha256": "552550a34c126aa0fb1e1794e16a553e6ff5fcc0a6f5d1c7eb2c5c7857a49cd1",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "C006": {
+    "name": "달리는 음 악사",
+    "archive": "LevelUp_Character_Sheets_20261118.zip",
+    "path": "05_runner_xylophone/05_runner_xylophone.png",
+    "sha256": "f2b9960f42e03ebc980563cbe3f367f08af0dd2ad85cfa3fcbb5605d9d31883e",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "C007": {
+    "name": "꾸밈음 악사",
+    "archive": "LevelUp_Character_Sheets_20261118.zip",
+    "path": "06_ornament_triangle/06_ornament_triangle.png",
+    "sha256": "698523975398bee0389f567f45aed23df3711400b95e6884f52e893996faab19",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "C008": {
+    "name": "북 악사",
+    "archive": "LevelUp_Character_Sheets_20261118.zip",
+    "path": "07_pulse_drum/07_pulse_drum.png",
+    "sha256": "9d411aa0401b0bdee38fc6d6166b455c328fb087c27c75ac3b44e8a5a06c9baf",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "B001": {
+    "name": "음자리 공방",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "buildings/bld-h1-pitch-workshop.png",
+    "sha256": "807961bea998cc273a6196132c385c95f2a66e88b46057071da5a8e63e252159",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "B002": {
+    "name": "리듬 공방",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "buildings/bld-h2-rhythm-workshop.png",
+    "sha256": "4b0f6bb95dc7026e98650ee1f63c0ce6720f3acb0967ac4c9fd8b50420b8c6fe",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "B003": {
+    "name": "화음 공방",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "buildings/bld-h3-harmony-workshop.png",
+    "sha256": "a1b79d52b1824b16f00b082305786bd570782ff59c597a425361fbdadcd40d02",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "B004": {
+    "name": "합주 무대",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "buildings/bld-ensemble-stage.png",
+    "sha256": "2d3f5350853af622f8f28ca78d73cacbc7667dada657e8088bfe03c4cfb396a9",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "B005": {
+    "name": "음계 길 정자",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "buildings/lm-scale-trail-gazebo.png",
+    "sha256": "68faa03f9a3657226975f37ab34525e96422b15af2a1311c71ea6249b28a8106",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "L001": {
+    "name": "오선 언덕 풍향계",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "landmarks/lm-staff-hill-windvane.png",
+    "sha256": "59d06b363f03dc2b60fd94e8902cb9e9bf1400aad5e042da88de45573cd3c9a5",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  "L002": {
+    "name": "건반 늪 기준음 탑",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "landmarks/lm-key-marsh-tuning-tower.png",
+    "sha256": "91ec1e8703ccb486e9d264176d38bfe9ea72e3505900bf1827769a2642767d3e",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "L003": {
+    "name": "종나무 숲 메아리 벽",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "landmarks/lm-bell-grove-echo-wall.png",
+    "sha256": "f07ac92bab8aff4128b1390f147c2be47e6c0c24dc8d559d1a662f8aca21c386",
+    "size": [
+      2172,
+      724
+    ]
+  },
+  "L004": {
+    "name": "박자 강가 물레방아 외관",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "landmarks/lm-beat-river-waterwheel-shell.png",
+    "sha256": "ad99eea61bca6b17de9bbff6e04c01230770d5729c28bf9cee0bbdda9aca4c05",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "L005": {
+    "name": "종나무 숲 종탑 외관",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "landmarks/lm-bell-grove-bell-tower-shell.png",
+    "sha256": "2bf2df34eaafd376a074b18ea2b10790e9f8a7414497d5cd754ba753c248944b",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  "P001": {
+    "name": "음악 마을 나무",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "props/prop-village-tree.png",
+    "sha256": "900e51fab8848c199021c1277f42359ce27a00c8383379b79ab7a0dc20a96912",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "P002": {
+    "name": "종나무 숲 나무",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "props/prop-bell-grove-tree.png",
+    "sha256": "b7a0f812ebf5ec0a79938fdcd7574040ae26de3c7ce70180ed255c6b17fae62a",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "P003": {
+    "name": "석회암 바위",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "props/prop-limestone-rock.png",
+    "sha256": "54d246355c65aecb6f2891f81bf6ad1871d3d5aeed0898e4a9a2ded4f8ff9e90",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "P004": {
+    "name": "길 안내 표지판",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "props/prop-wayfinding-sign.png",
+    "sha256": "dd55723bd1b6711934b3ebf2d287aef3d6788b5fdaa3fe05cd093e1b86c52121",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "P005": {
+    "name": "돌 보행교",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "props/prop-stone-footbridge.png",
+    "sha256": "32794faf6929ba0f43434155e228cbb87ffc65da1b29cec4665d538870931526",
+    "size": [
+      1199,
+      1312
+    ]
+  },
+  "P006": {
+    "name": "놋쇠 등불",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "props/prop-brass-lantern.png",
+    "sha256": "1102a7efae825f07380afebdbfb2e3bcf97d0320c5d8a31aeb1d727c2c14ac64",
+    "size": [
+      1024,
+      1536
+    ]
+  },
+  "BG001": {
+    "name": "음악 마을 배경",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "backgrounds/bg-village.png",
+    "sha256": "d800c06b3d98ad4c4ff14bd3afc30bbb2b1d4016cd20899dac680ff7348741e2",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "BG002": {
+    "name": "오선 언덕 배경",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "backgrounds/bg-staff-hill.png",
+    "sha256": "fb68b79f2cca7928d80654a205e66009c079c01c89047582f9dbe14fd9168b97",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "BG003": {
+    "name": "박자 강가 배경",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "backgrounds/bg-beat-river.png",
+    "sha256": "4324611f9f50430c8e22dc3f8101da350e681a124c6a2ec0d57f6f0df1d53eff",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "BG004": {
+    "name": "종나무 숲 배경",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "backgrounds/bg-bell-grove.png",
+    "sha256": "bcdaba258beb69ad48e113e34f65698c86b82a6b63e799d41698b52a8d3b9bbd",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "BG005": {
+    "name": "음계 길 배경",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "backgrounds/bg-scale-trail.png",
+    "sha256": "773eb8baf37a7fda903cda1d0cd7e1daab0b9e0b502d16fdf35af6be959767b0",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "BG006": {
+    "name": "건반 늪 배경",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "backgrounds/bg-key-marsh.png",
+    "sha256": "d29fb388496bc03617e957f6af76088bf6c7c17236abc35fa3e90b26e710201b",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "M001": {
+    "name": "세이지 풀밭 재질",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "materials/tex-sage-grass.png",
+    "sha256": "f1e9433968af8ae4d42d1923b5b02ca98232387e07f0b6eb19cda4117a727629",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "M002": {
+    "name": "모래길 재질",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "materials/tex-sandy-path.png",
+    "sha256": "7d3d6808b303e3edbaab6d7f121480616079501033c292adf59470b091b34709",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "M003": {
+    "name": "석회암 재질",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "materials/tex-limestone.png",
+    "sha256": "1f6123fad63860c4e9b7ca63c95af3b159a3954304061b3eee3898f207c6701d",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "M004": {
+    "name": "오래된 가문비나무 재질",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "materials/tex-aged-spruce.png",
+    "sha256": "1af352aa76a6b8a3b7de4f3dd738e61d97cf23e18cbe1b56e398f55f1f2f90f9",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "M005": {
+    "name": "비취색 물 재질",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "materials/tex-jade-water.png",
+    "sha256": "f7227ce24a43f6cb994a552ee4ce0773fc916e817e287cb0ea9eed3bb655d520",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "M006": {
+    "name": "섬유 종이 재질",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "materials/tex-fiber-paper.png",
+    "sha256": "442f17783ccc8b0162bd2b297efd7146e59d4903ecc924591289b9a11b64d0d0",
+    "size": [
+      1254,
+      1254
+    ]
+  },
+  "U001": {
+    "name": "지역 이름패",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "ui/ui-region-nameplate.png",
+    "sha256": "54b021f0216ba256db2430f788b7a69bcef7baf3a5aeb69b693973becfd3f029",
+    "size": [
+      1120,
+      192
+    ]
+  },
+  "U002": {
+    "name": "도전 카드",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "ui/ui-quest-card.png",
+    "sha256": "6d58e137629c3c20ccc45c24e4e537f3721395f92fee80eb81fd7361233a007a",
+    "size": [
+      1280,
+      960
+    ]
+  },
+  "U003": {
+    "name": "대화 프레임",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "ui/ui-dialogue-frame.png",
+    "sha256": "4a9028017823610c8c6b330271654d5a122e5248140a2e0ff16cb3b37b213753",
+    "size": [
+      1920,
+      480
+    ]
+  },
+  "U004": {
+    "name": "지도 프레임",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "ui/ui-map-frame.png",
+    "sha256": "398fc8bd6d48e89a8c544e3ed2fa844fed593a80bb10a848d55e4a43bda5691a",
+    "size": [
+      1920,
+      1440
+    ]
+  },
+  "U005": {
+    "name": "주요 버튼",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "ui/ui-button-primary.png",
+    "sha256": "571dc6ba6523f742f10f4d3faab144418580a4eefae413f7b71bec2d87c9fd07",
+    "size": [
+      640,
+      176
+    ]
+  },
+  "U006": {
+    "name": "보조 버튼",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "ui/ui-button-secondary.png",
+    "sha256": "0cad41a7567279d901c622c0eaef608ec92ae5f1cbf74315e42779c5c0fda825",
+    "size": [
+      640,
+      176
+    ]
+  },
+  "U007": {
+    "name": "상호작용 링",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "ui/ui-interaction-ring.png",
+    "sha256": "faa277028acf65968a1a6f0410fae3c8fe181a055a9cf329cc3cc896de10155d",
+    "size": [
+      256,
+      256
+    ]
+  },
+  "U008": {
+    "name": "도구 모음 패널",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "ui/ui-toolbar-panel.png",
+    "sha256": "85a051d3b17878e84f0da9c19551b9752e9bf83328b581874c8df95443af2e24",
+    "size": [
+      1440,
+      192
+    ]
+  },
+  "ART001": {
+    "name": "월드 아트 디렉션",
+    "archive": "LevelUp_Frottage_Remaster_v1_20261118.zip",
+    "path": "concepts/world-art-direction.png",
+    "sha256": "f9523d91cc044fae3d91c84ced60e2d34e5e7eb465c066c14dbef97dae7e79a6",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "I001": {
+    "name": "우쿨렐레",
+    "source": "C001"
+  },
+  "I002": {
+    "name": "손종",
+    "source": "C002"
+  },
+  "I003": {
+    "name": "가로 플루트",
+    "source": "C003"
+  },
+  "I004": {
+    "name": "탬버린",
+    "source": "C004"
+  },
+  "I005": {
+    "name": "베이스",
+    "source": "C005"
+  },
+  "I006": {
+    "name": "다섯 음판과 채",
+    "source": "C006"
+  },
+  "I007": {
+    "name": "트라이앵글",
+    "source": "C007"
+  },
+  "I008": {
+    "name": "북과 북채",
+    "source": "C008"
+  }
+}
